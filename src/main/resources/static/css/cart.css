@@ -1,0 +1,498 @@
+@charset "UTF-8";
+/* Camping Store Cart Page CSS */
+:root {
+    --camping-green: #2d5016;
+    --camping-forest: #3d6b2f;
+    --camping-sage: #6b8e23;
+    --camping-light-green: #8fbc8f;
+    --camping-beige: #f5deb3;
+    --camping-sand: #d2b48c;
+    --camping-brown: #8b4513;
+    --camping-dark-brown: #654321;
+    --camping-orange: #ff8c42;
+    --camping-sky: #87ceeb;
+    --camping-sunset: #ff6b6b;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8f5e9 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Background Decoration */
+body::before {
+    content: '🏕️';
+    position: fixed;
+    font-size: 20rem;
+    opacity: 0.02;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Navbar Styling */
+.navbar {
+    background: linear-gradient(135deg, var(--camping-green) 0%, var(--camping-forest) 100%) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    padding: 1rem 0;
+}
+
+.navbar .container {
+    flex-wrap: nowrap;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.6rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+    white-space: nowrap;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+}
+
+.navbar-nav {
+    flex-wrap: nowrap;
+    align-items: center;
+}
+
+.navbar-text {
+    color: var(--camping-beige) !important;
+    margin: 0 10px;
+    font-weight: 600;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+    white-space: nowrap;
+    font-size: 0.95rem;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    transition: all 0.3s ease;
+    padding: 8px 12px !important;
+    border-radius: 8px;
+    margin: 0 3px;
+    font-weight: 500;
+    white-space: nowrap;
+    font-size: 0.95rem;
+}
+
+.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: var(--camping-beige) !important;
+    transform: translateY(-2px);
+}
+
+.nav-link.active {
+    background-color: var(--camping-orange);
+    color: white !important;
+    box-shadow: 0 3px 10px rgba(255, 140, 66, 0.4);
+}
+
+/* Welcome Message Box */
+.welcome-message {
+    background: linear-gradient(135deg, var(--camping-sage) 0%, var(--camping-light-green) 100%) !important;
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(107, 142, 35, 0.3);
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    animation: slideDown 0.6s ease-out;
+}
+
+.welcome-message h3 {
+    font-weight: bold;
+    font-size: 2rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.welcome-message p {
+    font-size: 1.1rem;
+    opacity: 0.95;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Page Title */
+h2 {
+    color: var(--camping-green);
+    font-weight: bold;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    position: relative;
+    padding-bottom: 15px;
+    font-size: 2.2rem;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--camping-sage), var(--camping-light-green));
+    border-radius: 2px;
+}
+
+/* Alerts */
+.alert {
+    border: none;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 0.5s ease-out;
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+    color: #721c24;
+    border-left: 5px solid #dc3545;
+}
+
+.alert-success {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    color: #155724;
+    border-left: 5px solid #28a745;
+}
+
+.alert-info {
+    background: linear-gradient(135deg, var(--camping-beige) 0%, var(--camping-sand) 100%);
+    color: var(--camping-dark-brown);
+    border-left: 5px solid var(--camping-brown);
+    text-align: center;
+    padding: 40px;
+}
+
+.alert-info h4 {
+    color: var(--camping-green);
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+/* Table Container */
+.table-responsive {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    background: white;
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Table Styling */
+.table {
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background: linear-gradient(135deg, var(--camping-green) 0%, var(--camping-forest) 100%) !important;
+    color: white !important;
+    border: none;
+    padding: 18px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    text-align: center;
+}
+
+.table tbody tr {
+    transition: all 0.3s ease;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.table tbody tr:hover {
+    background: linear-gradient(90deg, rgba(139, 195, 74, 0.05) 0%, rgba(143, 188, 143, 0.05) 100%);
+    transform: scale(1.005);
+}
+
+.table td {
+    padding: 20px;
+    vertical-align: middle;
+}
+
+/* Product Image */
+.table td img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border: 3px solid var(--camping-light-green);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    display: block;
+}
+
+.table td img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(107, 142, 35, 0.3);
+}
+
+/* Product Info Container */
+.table td .d-flex {
+    gap: 15px;
+}
+
+.table td .d-flex > div {
+    flex: 1;
+}
+
+/* Product Info */
+.table td strong {
+    color: var(--camping-green);
+    font-size: 1.1rem;
+}
+
+.table td .text-muted {
+    color: #666 !important;
+    font-style: italic;
+}
+
+/* Table Footer */
+.table tfoot tr {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-top: 3px solid var(--camping-sage);
+}
+
+.table tfoot td {
+    padding: 25px 20px;
+    font-size: 1.1rem;
+    vertical-align: middle;
+}
+
+.table tfoot strong {
+    color: var(--camping-green);
+    font-size: 1.3rem;
+}
+
+.table tfoot .align-middle {
+    vertical-align: middle !important;
+}
+
+/* Input Group */
+.input-group {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.input-group .form-control {
+    border: 2px solid var(--camping-light-green);
+    text-align: center;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.input-group .form-control:focus {
+    border-color: var(--camping-sage);
+    box-shadow: 0 0 0 0.2rem rgba(107, 142, 35, 0.25);
+}
+
+.input-group .btn {
+    border: none;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 10px;
+    padding: 10px 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--camping-forest) 0%, var(--camping-sage) 100%);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--camping-green) 0%, var(--camping-forest) 100%);
+}
+
+.btn-outline-primary {
+    border: 3px solid var(--camping-sage);
+    color: var(--camping-green);
+    background: white;
+}
+
+.btn-outline-primary:hover {
+    background: linear-gradient(135deg, var(--camping-sage) 0%, var(--camping-light-green) 100%);
+    color: white;
+    border-color: transparent;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--camping-sage) 0%, var(--camping-light-green) 100%);
+    color: white;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #5a7c1b 0%, var(--camping-sage) 100%);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, var(--camping-sunset) 0%, #ff5252 100%);
+    color: white;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #ff5252 0%, #ff1744 100%);
+}
+
+.btn-sm {
+    padding: 6px 18px;
+    font-size: 0.85rem;
+}
+
+.btn-lg {
+    padding: 14px 35px;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+/* Text Utilities */
+.text-end {
+    font-weight: 600;
+    color: var(--camping-dark-brown);
+}
+
+/* Container */
+.container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Empty Cart Styling */
+.alert-info .btn-primary {
+    margin-top: 20px;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .welcome-message h3 {
+        font-size: 1.5rem;
+    }
+
+    .welcome-message p {
+        font-size: 1rem;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+    }
+
+    .table {
+        font-size: 0.85rem;
+    }
+
+    .table td {
+        padding: 12px;
+    }
+
+    .table td img {
+        width: 70px !important;
+        height: 70px !important;
+    }
+
+    .btn {
+        padding: 8px 15px;
+        font-size: 0.8rem;
+    }
+
+    .btn-lg {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+
+    .input-group {
+        width: 100px !important;
+    }
+
+    .navbar-brand {
+        font-size: 1.3rem;
+    }
+
+    .nav-link {
+        padding: 6px 12px !important;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .table thead {
+        display: none;
+    }
+
+    .table tbody tr {
+        display: block;
+        margin-bottom: 20px;
+        border: 2px solid var(--camping-light-green);
+        border-radius: 10px;
+        padding: 15px;
+    }
+
+    .table tbody td {
+        display: block;
+        text-align: left !important;
+        padding: 10px 0;
+        border: none;
+    }
+
+    .table tbody td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        display: inline-block;
+        width: 100px;
+        color: var(--camping-green);
+    }
+
+    .table tfoot tr {
+        display: block;
+    }
+
+    .table tfoot td {
+        display: block;
+        text-align: center !important;
+        padding: 15px;
+    }
+}

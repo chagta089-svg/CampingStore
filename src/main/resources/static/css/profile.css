@@ -1,0 +1,764 @@
+@charset "UTF-8";
+/* Camping Store Profile Page CSS */
+:root {
+    --camping-green: #2d5016;
+    --camping-forest: #3d6b2f;
+    --camping-sage: #6b8e23;
+    --camping-light-green: #8fbc8f;
+    --camping-beige: #f5deb3;
+    --camping-sand: #d2b48c;
+    --camping-brown: #8b4513;
+    --camping-dark-brown: #654321;
+    --camping-orange: #ff8c42;
+    --camping-sky: #87ceeb;
+    --camping-sunset: #ff6b6b;
+    --camping-yellow: #ffd54f;
+    --camping-purple: #9b59b6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #e8f4f8 0%, #f0f8e8 50%, #f8f0e8 100%);
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Background Pattern */
+body::before {
+    content: '👤';
+    position: fixed;
+    font-size: 30rem;
+    opacity: 0.02;
+    top: 40%;
+    right: 5%;
+    z-index: -1;
+    pointer-events: none;
+    animation: float 20s ease-in-out infinite;
+}
+
+body::after {
+    content: '🎖️';
+    position: fixed;
+    font-size: 20rem;
+    opacity: 0.03;
+    bottom: 10%;
+    left: 5%;
+    z-index: -1;
+    pointer-events: none;
+    animation: rotate 30s linear infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-30px) rotate(10deg);
+    }
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Navbar Styling */
+.navbar {
+    background: linear-gradient(135deg, var(--camping-green) 0%, var(--camping-forest) 100%) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    padding: 1.2rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-brand {
+    font-size: 1.7rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+    color: var(--camping-yellow) !important;
+}
+
+.navbar-text {
+    color: var(--camping-beige) !important;
+    margin: 0 15px;
+    font-weight: 600;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    transition: all 0.3s ease;
+    padding: 10px 18px !important;
+    border-radius: 10px;
+    margin: 0 5px;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: var(--camping-beige) !important;
+    transform: translateY(-2px);
+}
+
+.nav-link.active {
+    background-color: var(--camping-purple);
+    color: white !important;
+    box-shadow: 0 3px 10px rgba(155, 89, 182, 0.4);
+}
+
+/* Profile Header */
+.profile-header {
+    background: linear-gradient(135deg, var(--camping-sage) 0%, var(--camping-light-green) 100%);
+    color: white;
+    padding: 40px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 35px rgba(107, 142, 35, 0.3);
+    animation: slideDown 0.6s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-header::before {
+    content: '✨';
+    position: absolute;
+    font-size: 15rem;
+    opacity: 0.1;
+    top: -50px;
+    right: -50px;
+    animation: sparkle 3s ease-in-out infinite;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0.1;
+        transform: scale(1) rotate(0deg);
+    }
+    50% {
+        opacity: 0.2;
+        transform: scale(1.1) rotate(15deg);
+    }
+}
+
+/* Profile Picture */
+.profile-pic {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 5px solid white;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    transition: all 0.4s ease;
+    animation: zoomIn 0.8s ease-out;
+}
+
+.profile-pic:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.profile-header .display-5 {
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    font-size: 2.5rem;
+}
+
+.profile-header .lead {
+    font-size: 1.2rem;
+    opacity: 0.95;
+}
+
+.profile-header .badge {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    border-radius: 20px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.badge.bg-warning {
+    background: linear-gradient(135deg, var(--camping-orange) 0%, var(--camping-yellow) 100%) !important;
+    color: var(--camping-dark-brown) !important;
+    font-weight: bold;
+}
+
+/* Statistics Cards */
+.stat-card {
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: fadeInUp 0.6s ease-out;
+    position: relative;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stat-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+}
+
+.stat-card.bg-primary {
+    background: linear-gradient(135deg, var(--camping-forest) 0%, var(--camping-sage) 100%) !important;
+}
+
+.stat-card.bg-success {
+    background: linear-gradient(135deg, var(--camping-sage) 0%, var(--camping-light-green) 100%) !important;
+}
+
+.stat-card.bg-warning {
+    background: linear-gradient(135deg, var(--camping-orange) 0%, var(--camping-yellow) 100%) !important;
+}
+
+.stat-card.bg-info {
+    background: linear-gradient(135deg, var(--camping-sky) 0%, #64b5f6 100%) !important;
+}
+
+.stat-card .card-body {
+    padding: 30px;
+}
+
+.stat-card i {
+    opacity: 0.8;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.stat-card h3 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin: 15px 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.stat-card .card-text {
+    font-size: 1rem;
+    opacity: 0.95;
+}
+
+/* Menu Card */
+.list-group {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.list-group-item {
+    border: none;
+    transition: all 0.3s ease;
+    padding: 15px 20px;
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+.list-group-item:hover {
+    background: linear-gradient(90deg, rgba(107, 142, 35, 0.1) 0%, transparent 100%);
+    transform: translateX(5px);
+}
+
+.list-group-item.active {
+    background: linear-gradient(135deg, var(--camping-forest) 0%, var(--camping-sage) 100%);
+    color: white;
+    border-left: 5px solid var(--camping-yellow);
+}
+
+.list-group-item i {
+    width: 25px;
+}
+
+/* Card Styling */
+.card {
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.card-header {
+    padding: 20px;
+    font-weight: 600;
+    border: none;
+}
+
+.card-header.bg-primary {
+    background: linear-gradient(135deg, var(--camping-forest) 0%, var(--camping-sage) 100%) !important;
+}
+
+.card-header.bg-success {
+    background: linear-gradient(135deg, var(--camping-sage) 0%, var(--camping-light-green) 100%) !important;
+}
+
+.card-header.bg-danger {
+    background: linear-gradient(135deg, var(--camping-sunset) 0%, #ff5252 100%) !important;
+}
+
+.card-header h5 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.card-body {
+    padding: 30px;
+}
+
+/* Table Styling */
+.table {
+    margin-bottom: 0;
+}
+
+.table-borderless th {
+    color: var(--camping-forest);
+    font-weight: 600;
+    padding: 12px 10px;
+}
+
+.table-borderless td {
+    padding: 12px 10px;
+    color: #333;
+}
+
+.table-striped thead {
+    background: linear-gradient(135deg, var(--camping-forest) 0%, var(--camping-sage) 100%);
+    color: white;
+}
+
+.table-striped thead th {
+    border: none;
+    padding: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.table-striped tbody tr {
+    transition: all 0.2s ease;
+}
+
+.table-striped tbody tr:hover {
+    background: linear-gradient(90deg, rgba(107, 142, 35, 0.08) 0%, transparent 100%);
+    transform: scale(1.01);
+}
+
+.table-striped td {
+    padding: 15px;
+    vertical-align: middle;
+}
+
+/* Product Card in Favorites */
+.product-card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.product-card img {
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.1);
+}
+
+.product-card .card-title {
+    color: var(--camping-forest);
+    font-weight: bold;
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+.product-card .card-text {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+/* Badges */
+.badge {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 15px;
+}
+
+.badge.bg-primary {
+    background: linear-gradient(135deg, var(--camping-forest) 0%, var(--camping-sage) 100%) !important;
+}
+
+.badge.bg-danger {
+    background: linear-gradient(135deg, var(--camping-sunset) 0%, #ff5252 100%) !important;
+}
+
+.badge.bg-light {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%) !important;
+    color: var(--camping-dark-brown) !important;
+    border: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+.order-badge {
+    font-size: 0.85rem;
+    padding: 5px 12px;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 12px;
+    padding: 10px 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    font-size: 0.95rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--camping-forest) 0%, var(--camping-sage) 100%);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--camping-green) 0%, var(--camping-forest) 100%);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--camping-sage) 0%, var(--camping-light-green) 100%);
+    color: white;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #5a7c1b 0%, var(--camping-sage) 100%);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, var(--camping-sunset) 0%, #ff5252 100%);
+    color: white;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #ff5252 0%, #ff1744 100%);
+}
+
+.btn-outline-primary {
+    border: 2px solid var(--camping-sage);
+    color: var(--camping-forest);
+    background: white;
+}
+
+.btn-outline-primary:hover {
+    background: linear-gradient(135deg, var(--camping-forest) 0%, var(--camping-sage) 100%);
+    color: white;
+    border-color: transparent;
+}
+
+.btn-sm {
+    padding: 8px 18px;
+    font-size: 0.85rem;
+}
+
+.btn.rounded-circle {
+    width: 35px;
+    height: 35px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Alert */
+.alert {
+    border: none;
+    border-radius: 12px;
+    padding: 15px 20px;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.alert-info {
+    background: linear-gradient(135deg, var(--camping-beige) 0%, var(--camping-sand) 100%);
+    color: var(--camping-dark-brown);
+    border-left: 4px solid var(--camping-brown);
+}
+
+/* Modal Styling */
+.modal-content {
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, var(--camping-forest) 0%, var(--camping-sage) 100%);
+    color: white;
+    border-radius: 20px 20px 0 0;
+    padding: 20px 25px;
+    border: none;
+}
+
+.modal-title {
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+.modal-body {
+    padding: 30px;
+}
+
+.modal-footer {
+    border-top: 2px solid #f0f0f0;
+    padding: 20px 25px;
+}
+
+/* Form Elements */
+.form-label {
+    font-weight: 600;
+    color: var(--camping-forest);
+    margin-bottom: 8px;
+}
+
+.form-control,
+.form-select {
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 10px 15px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--camping-sage);
+    box-shadow: 0 0 0 0.25rem rgba(107, 142, 35, 0.25);
+}
+
+.form-text {
+    font-size: 0.85rem;
+}
+
+/* Empty State */
+.text-center.py-4 i {
+    animation: heartBeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    10%, 30% {
+        transform: scale(1.1);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .profile-header .display-5 {
+        font-size: 2rem;
+    }
+
+    .profile-pic {
+        width: 100px;
+        height: 100px;
+    }
+
+    .stat-card h3 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    body::before,
+    body::after {
+        font-size: 15rem;
+    }
+
+    .navbar-brand {
+        font-size: 1.4rem;
+    }
+
+    .nav-link {
+        padding: 8px 14px !important;
+        font-size: 0.95rem;
+    }
+
+    .profile-header {
+        padding: 30px 20px;
+        text-align: center !important;
+    }
+
+    .profile-header .row {
+        text-align: center;
+    }
+
+    .profile-header .col-md-2,
+    .profile-header .col-md-8 {
+        margin-bottom: 15px;
+    }
+
+    .profile-pic {
+        margin: 0 auto 15px;
+    }
+
+    .profile-header .display-5 {
+        font-size: 1.8rem;
+    }
+
+    .profile-header .lead {
+        font-size: 1rem;
+    }
+
+    .stat-card {
+        margin-bottom: 15px;
+    }
+
+    .stat-card h3 {
+        font-size: 1.8rem;
+    }
+
+    .card-body {
+        padding: 20px;
+    }
+
+    .table-responsive {
+        font-size: 0.9rem;
+    }
+
+    .btn {
+        padding: 8px 20px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .profile-header::before {
+        font-size: 10rem;
+    }
+
+    .stat-card .card-body {
+        padding: 20px;
+    }
+
+    .stat-card i {
+        font-size: 2rem !important;
+    }
+
+    .stat-card h3 {
+        font-size: 1.6rem;
+    }
+
+    .modal-body {
+        padding: 20px;
+    }
+}

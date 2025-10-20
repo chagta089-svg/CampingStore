@@ -1,0 +1,357 @@
+@charset "UTF-8";
+/* Camping Store Admin Dashboard CSS */
+:root {
+    --camping-green: #2d5016;
+    --camping-forest: #3d6b2f;
+    --camping-sage: #6b8e23;
+    --camping-light-green: #8fbc8f;
+    --camping-beige: #f5deb3;
+    --camping-sand: #d2b48c;
+    --camping-brown: #8b4513;
+    --camping-dark-brown: #654321;
+    --camping-orange: #ff8c42;
+    --camping-sky: #87ceeb;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8f5e9 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+}
+
+/* Navbar Styling */
+.navbar {
+    background: linear-gradient(135deg, var(--camping-green) 0%, var(--camping-forest) 100%) !important;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.navbar-text {
+    color: var(--camping-beige) !important;
+    margin: 0 15px;
+    font-weight: 500;
+}
+
+.nav-link {
+    color: rgba(255,255,255,0.9) !important;
+    transition: all 0.3s ease;
+    padding: 8px 16px !important;
+    border-radius: 5px;
+    margin: 0 5px;
+}
+
+.nav-link:hover {
+    background-color: rgba(255,255,255,0.1);
+    color: var(--camping-beige) !important;
+    transform: translateY(-2px);
+}
+
+/* Page Title */
+h2 {
+    color: var(--camping-green);
+    font-weight: bold;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    position: relative;
+    padding-bottom: 15px;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--camping-sage), var(--camping-light-green));
+    border-radius: 2px;
+}
+
+/* Dashboard Cards */
+.row > .col-md-3 {
+    margin-bottom: 20px;
+}
+
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* Custom Card Colors for Dashboard */
+.bg-primary {
+    background: linear-gradient(135deg, var(--camping-forest) 0%, var(--camping-sage) 100%) !important;
+}
+
+.bg-success {
+    background: linear-gradient(135deg, var(--camping-sage) 0%, var(--camping-light-green) 100%) !important;
+}
+
+.bg-warning {
+    background: linear-gradient(135deg, var(--camping-orange) 0%, #ffb74d 100%) !important;
+}
+
+.bg-info {
+    background: linear-gradient(135deg, var(--camping-brown) 0%, var(--camping-sand) 100%) !important;
+}
+
+.card-body {
+    padding: 25px;
+}
+
+.card-title {
+    font-weight: 600;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.display-6 {
+    font-weight: bold;
+    font-size: 2.5rem;
+}
+
+/* Table Cards */
+.card-header {
+    background: linear-gradient(135deg, var(--camping-green) 0%, var(--camping-forest) 100%);
+    color: white;
+    font-weight: 600;
+    padding: 20px;
+    border: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-header h5 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+/* Table Styling */
+.table-responsive {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.table thead {
+    background-color: var(--camping-light-green);
+    color: white;
+}
+
+.table thead th {
+    border: none;
+    padding: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+.table tbody tr {
+    transition: all 0.2s ease;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(139, 195, 74, 0.1);
+    transform: scale(1.01);
+}
+
+.table td {
+    padding: 15px;
+    vertical-align: middle;
+}
+
+/* Badges */
+.badge {
+    padding: 8px 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge.bg-danger {
+    background: linear-gradient(135deg, #d32f2f 0%, #f44336 100%) !important;
+}
+
+.badge.bg-primary {
+    background: linear-gradient(135deg, var(--camping-forest) 0%, var(--camping-sage) 100%) !important;
+}
+
+.badge.bg-success {
+    background: linear-gradient(135deg, #388e3c 0%, #66bb6a 100%) !important;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 8px;
+    padding: 8px 20px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--camping-forest) 0%, var(--camping-sage) 100%);
+    box-shadow: 0 3px 10px rgba(45, 80, 22, 0.3);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--camping-green) 0%, var(--camping-forest) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(45, 80, 22, 0.4);
+}
+
+.btn-info {
+    background: linear-gradient(135deg, var(--camping-sky) 0%, #64b5f6 100%);
+    color: white;
+}
+
+.btn-info:hover {
+    background: linear-gradient(135deg, #5dade2 0%, var(--camping-sky) 100%);
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #d32f2f 0%, #f44336 100%);
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #c62828 0%, #e53935 100%);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #757575 0%, #9e9e9e 100%);
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #616161 0%, #757575 100%);
+}
+
+.btn-sm {
+    padding: 5px 15px;
+    font-size: 0.8rem;
+}
+
+/* Forms */
+.form-select, .form-control {
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 10px 15px;
+    transition: all 0.3s ease;
+}
+
+.form-select:focus, .form-control:focus {
+    border-color: var(--camping-sage);
+    box-shadow: 0 0 0 0.2rem rgba(107, 142, 35, 0.25);
+}
+
+.form-select-sm {
+    padding: 5px 10px;
+    font-size: 0.875rem;
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--camping-green);
+    margin-bottom: 8px;
+}
+
+/* Modal Styling */
+.modal-content {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, var(--camping-green) 0%, var(--camping-forest) 100%);
+    color: white;
+    border-radius: 15px 15px 0 0;
+    padding: 20px;
+    border: none;
+}
+
+.modal-title {
+    font-weight: bold;
+}
+
+.modal-body {
+    padding: 30px;
+}
+
+.modal-footer {
+    border-top: 2px solid #f0f0f0;
+    padding: 20px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .display-6 {
+        font-size: 2rem;
+    }
+    
+    .card-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .table {
+        font-size: 0.85rem;
+    }
+    
+    .btn-sm {
+        padding: 4px 10px;
+        font-size: 0.75rem;
+    }
+}
+
+/* Camping Theme Decorations */
+.container-fluid::before {
+    content: '🏕️';
+    position: fixed;
+    font-size: 15rem;
+    opacity: 0.03;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    pointer-events: none;
+}

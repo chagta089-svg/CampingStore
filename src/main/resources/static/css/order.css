@@ -1,0 +1,672 @@
+@charset "UTF-8";
+/* Camping Store Order History Page CSS */
+:root {
+    --camping-green: #2d5016;
+    --camping-forest: #3d6b2f;
+    --camping-sage: #6b8e23;
+    --camping-light-green: #8fbc8f;
+    --camping-beige: #f5deb3;
+    --camping-sand: #d2b48c;
+    --camping-brown: #8b4513;
+    --camping-dark-brown: #654321;
+    --camping-orange: #ff8c42;
+    --camping-sky: #87ceeb;
+    --camping-sunset: #ff6b6b;
+    --camping-yellow: #ffd54f;
+    --camping-success: #28a745;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f3f0 0%, #e8ede8 50%, #dfe8e0 100%);
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Background Decoration */
+body::before {
+    content: '📦';
+    position: fixed;
+    font-size: 25rem;
+    opacity: 0.02;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(15deg);
+    z-index: -1;
+    pointer-events: none;
+    animation: boxFloat 15s ease-in-out infinite;
+}
+
+body::after {
+    content: '🚚';
+    position: fixed;
+    font-size: 15rem;
+    opacity: 0.03;
+    bottom: 10%;
+    right: 5%;
+    z-index: -1;
+    pointer-events: none;
+    animation: truckMove 20s linear infinite;
+}
+
+@keyframes boxFloat {
+    0%, 100% {
+        transform: translate(-50%, -50%) rotate(15deg);
+    }
+    50% {
+        transform: translate(-50%, -55%) rotate(-10deg);
+    }
+}
+
+@keyframes truckMove {
+    0% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(-30px);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+/* Navbar Styling */
+.navbar {
+    background: linear-gradient(135deg, var(--camping-green) 0%, var(--camping-forest) 100%) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    padding: 1.2rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-brand {
+    font-size: 1.7rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+    color: var(--camping-yellow) !important;
+}
+
+.navbar-text {
+    color: var(--camping-beige) !important;
+    margin: 0 15px;
+    font-weight: 600;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    transition: all 0.3s ease;
+    padding: 10px 18px !important;
+    border-radius: 10px;
+    margin: 0 5px;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: var(--camping-beige) !important;
+    transform: translateY(-2px);
+}
+
+.nav-link.active {
+    background-color: var(--camping-orange);
+    color: white !important;
+    box-shadow: 0 3px 10px rgba(255, 140, 66, 0.4);
+}
+
+/* Welcome Message */
+.welcome-message {
+    background: linear-gradient(135deg, var(--camping-brown) 0%, var(--camping-sand) 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(139, 69, 19, 0.3);
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    animation: slideDown 0.6s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-message::before {
+    content: '📋';
+    position: absolute;
+    font-size: 10rem;
+    opacity: 0.15;
+    top: -30px;
+    right: -30px;
+    animation: spin 20s linear infinite;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.welcome-message h3 {
+    font-weight: bold;
+    font-size: 2rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.welcome-message p {
+    font-size: 1.1rem;
+    opacity: 0.95;
+}
+
+/* Page Title */
+h2 {
+    color: var(--camping-green);
+    font-weight: bold;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    position: relative;
+    padding-bottom: 15px;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 120px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--camping-brown), var(--camping-sand));
+    border-radius: 2px;
+}
+
+/* Order Detail Card (Success Page) */
+.order-detail-card {
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+    animation: zoomIn 0.6s ease-out;
+    margin-bottom: 30px;
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.order-detail-card .card-header {
+    background: linear-gradient(135deg, var(--camping-success) 0%, #20c997 100%) !important;
+    color: white;
+    padding: 25px;
+    border: none;
+    position: relative;
+}
+
+.order-detail-card .card-header::before {
+    content: '🎉';
+    position: absolute;
+    font-size: 8rem;
+    opacity: 0.15;
+    top: -20px;
+    right: -20px;
+    animation: celebrate 2s ease-in-out infinite;
+}
+
+@keyframes celebrate {
+    0%, 100% {
+        transform: rotate(-10deg) scale(1);
+    }
+    50% {
+        transform: rotate(10deg) scale(1.1);
+    }
+}
+
+.order-detail-card .card-header h4 {
+    margin: 0;
+    font-size: 1.8rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.order-detail-card .card-body {
+    padding: 35px;
+    background: white;
+}
+
+.order-detail-card h5 {
+    color: var(--camping-forest);
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+    border-bottom: 2px solid var(--camping-beige);
+    padding-bottom: 10px;
+}
+
+.order-detail-card p {
+    margin-bottom: 10px;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.order-detail-card strong {
+    color: var(--camping-dark-brown);
+    font-weight: 600;
+}
+
+.order-detail-card hr {
+    border-top: 2px solid var(--camping-beige);
+    margin: 25px 0;
+}
+
+/* Order Card (List) */
+.order-card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    background: white;
+    position: relative;
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.order-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--camping-brown), var(--camping-sand), var(--camping-brown));
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 100% 0;
+    }
+    100% {
+        background-position: -100% 0;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.order-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(139, 69, 19, 0.2);
+}
+
+.order-card .card-body {
+    padding: 25px;
+}
+
+.order-card h5 {
+    color: var(--camping-forest);
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.order-card p {
+    margin-bottom: 8px;
+    font-size: 1rem;
+    color: #666;
+}
+
+.order-card strong {
+    color: var(--camping-dark-brown);
+    font-weight: 600;
+}
+
+/* Table Styling */
+.table-responsive {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    margin-top: 20px;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.table thead {
+    background: linear-gradient(135deg, var(--camping-forest) 0%, var(--camping-sage) 100%);
+    color: white;
+}
+
+.table thead th {
+    border: none;
+    padding: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+.table tbody tr {
+    transition: all 0.2s ease;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.table tbody tr:hover {
+    background: linear-gradient(90deg, rgba(139, 195, 74, 0.05) 0%, rgba(143, 188, 143, 0.05) 100%);
+}
+
+.table td {
+    padding: 15px;
+    vertical-align: middle;
+    color: #333;
+}
+
+.table tfoot {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-top: 3px solid var(--camping-sage);
+}
+
+.table tfoot td {
+    padding: 20px 15px;
+    font-size: 1.2rem;
+}
+
+.table tfoot strong {
+    color: var(--camping-forest);
+}
+
+/* Buttons */
+.btn {
+    border-radius: 12px;
+    padding: 12px 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--camping-forest) 0%, var(--camping-sage) 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(107, 142, 35, 0.3);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--camping-green) 0%, var(--camping-forest) 100%);
+}
+
+.btn-info {
+    background: linear-gradient(135deg, var(--camping-sky) 0%, #64b5f6 100%);
+    color: white;
+}
+
+.btn-info:hover {
+    background: linear-gradient(135deg, #5dade2 0%, var(--camping-sky) 100%);
+}
+
+.btn-outline-secondary {
+    border: 2px solid var(--camping-brown);
+    color: var(--camping-dark-brown);
+    background: white;
+}
+
+.btn-outline-secondary:hover {
+    background: linear-gradient(135deg, var(--camping-brown) 0%, var(--camping-sand) 100%);
+    color: white;
+    border-color: transparent;
+}
+
+/* Alerts */
+.alert {
+    border: none;
+    border-radius: 15px;
+    padding: 40px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 0.6s ease-out;
+    text-align: center;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.alert-info {
+    background: linear-gradient(135deg, var(--camping-beige) 0%, var(--camping-sand) 100%);
+    color: var(--camping-dark-brown);
+    border-left: 5px solid var(--camping-brown);
+}
+
+.alert-warning {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffe8a1 100%);
+    color: #856404;
+    border-left: 5px solid var(--camping-orange);
+}
+
+.alert h4 {
+    color: var(--camping-forest);
+    font-weight: bold;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+}
+
+.alert .btn {
+    margin-top: 20px;
+    padding: 12px 40px;
+}
+
+/* Text Utilities */
+.text-end {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* Container Spacing */
+.container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    h2 {
+        font-size: 2rem;
+    }
+
+    .order-detail-card .card-body {
+        padding: 25px;
+    }
+
+    .order-card .card-body {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    body::before {
+        font-size: 15rem;
+    }
+
+    body::after {
+        font-size: 10rem;
+    }
+
+    .navbar-brand {
+        font-size: 1.4rem;
+    }
+
+    .nav-link {
+        padding: 8px 14px !important;
+        font-size: 0.95rem;
+    }
+
+    .welcome-message h3 {
+        font-size: 1.6rem;
+    }
+
+    .welcome-message p {
+        font-size: 1rem;
+    }
+
+    .welcome-message::before {
+        font-size: 8rem;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+    }
+
+    .order-detail-card .card-header h4 {
+        font-size: 1.5rem;
+    }
+
+    .order-detail-card .card-header::before {
+        font-size: 6rem;
+    }
+
+    .order-detail-card .card-body {
+        padding: 20px;
+    }
+
+    .order-detail-card h5 {
+        font-size: 1.2rem;
+    }
+
+    .order-card h5 {
+        font-size: 1.1rem;
+    }
+
+    .table {
+        font-size: 0.9rem;
+    }
+
+    .table thead th,
+    .table td {
+        padding: 10px;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+
+    .text-end {
+        justify-content: center;
+        margin-top: 15px;
+    }
+
+    .alert {
+        padding: 30px 20px;
+    }
+
+    .alert h4 {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .welcome-message {
+        padding: 20px;
+    }
+
+    .order-detail-card .card-body,
+    .order-card .card-body {
+        padding: 15px;
+    }
+
+    .table-responsive {
+        font-size: 0.85rem;
+    }
+
+    .btn {
+        padding: 10px 15px;
+        font-size: 0.85rem;
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .text-center.mt-4 .btn {
+        display: block;
+    }
+
+    .col-md-8,
+    .col-md-4 {
+        text-align: center !important;
+    }
+
+    .row {
+        text-align: center;
+    }
+}
